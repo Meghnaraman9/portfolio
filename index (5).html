@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghana D — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --ink: #1A1208;
+    --brown: #5C3D1E;
+    --amber: #C8860A;
+    --gold: #E8A020;
+    --muted: #8A7560;
+    --border: #E2D9CC;
+    --card-bg: #FFFFFF;
+    --shadow: rgba(92,61,30,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(250,247,242,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 900; letter-spacing: -0.5px;
+    color: var(--brown); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5vw 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+  .hero-bg-shape {
+    position: absolute; top: -80px; right: -80px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #F5E6C8 0%, #FAF7F2 70%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 2px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--ink); letter-spacing: -1px;
+    margin-bottom: 1.4rem;
+  }
+  h1 em { font-style: italic; color: var(--brown); }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75; color: var(--muted);
+    max-width: 420px; margin-bottom: 2.4rem;
+  }
+  .hero-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brown); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.03em;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--border); color: var(--brown);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* Hero right — decorative card stack */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 1.4rem 2rem;
+    box-shadow: 0 6px 30px var(--shadow);
+    width: 100%; max-width: 360px;
+    display: flex; align-items: center; gap: 1.2rem;
+    animation: floatUp 0.8s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.12s; margin-left: 40px; }
+  .stat-card:nth-child(3) { animation-delay: 0.24s; }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .stat-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, #FFF3DC, #FFE0A0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .stat-info .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-info .value { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 5.5rem 5vw; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 0.7rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; line-height: 1.1; color: var(--ink);
+  }
+  .section-subtitle { color: var(--muted); font-size: 1rem; margin-top: 0.7rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--warm-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: var(--muted); margin-bottom: 1.1rem;
+  }
+  .edu-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+  .edu-item {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+  .edu-item .degree { font-weight: 500; color: var(--ink); font-size: 0.95rem; }
+  .edu-item .school { color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
+  .skills-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+  }
+  .skill-tag {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 50px; padding: 0.45rem 1.1rem;
+    font-size: 0.82rem; color: var(--brown); font-weight: 500;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover { background: #FFF3DC; border-color: var(--gold); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.8rem; max-width: 1200px; margin: 0 auto;
+  }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 50px rgba(92,61,30,0.15);
+  }
+  .project-thumb {
+    height: 190px; background: linear-gradient(135deg, #FFF8EE, #FDE8C0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .project-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(255,255,255,0.4));
+  }
+  .thumb-1 { background: linear-gradient(135deg, #FFF0E0, #FFD8A0); }
+  .thumb-2 { background: linear-gradient(135deg, #E8F4E8, #C8E8C8); }
+  .thumb-3 { background: linear-gradient(135deg, #E8E8F8, #C8C8F0); }
+  .thumb-4 { background: linear-gradient(135deg, #F0F8FF, #C8E0F8); }
+  .thumb-5 { background: linear-gradient(135deg, #FFF0F8, #F0C8E0); }
+  .project-body { padding: 1.4rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+  .project-tag {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.65; flex: 1;
+  }
+  .project-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .project-link {
+    font-size: 0.82rem; font-weight: 500; color: var(--brown);
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+  .arrow-icon {
+    width: 28px; height: 28px; background: var(--cream); border: 1px solid var(--border);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; transition: background 0.2s, transform 0.2s;
+  }
+  .project-card:hover .arrow-icon { background: var(--gold); transform: rotate(-45deg); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--warm-white); }
+  .contact-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; }
+  .contact-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+  }
+  .contact-pill {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--card-bg); border: 1.5px solid var(--border);
+    border-radius: 50px; padding: 0.75rem 1.6rem;
+    font-size: 0.88rem; font-weight: 500; color: var(--brown);
+    text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .contact-pill:hover { border-color: var(--amber); box-shadow: 0 4px 16px rgba(200,134,10,0.12); }
+  .contact-pill .pill-icon { font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MD.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for opportunities</div>
+    <h1>Meghana <em>D.</em></h1>
+    <p class="hero-desc">
+      Data Science student at Sreyas Institute of Engineering &amp; Technology, building intelligent web applications and machine-learning powered solutions.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card">
+      <div class="stat-icon">🧠</div>
+      <div class="stat-info">
+        <div class="label">Focus Area</div>
+        <div class="value">Machine Learning &amp; AI</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-info">
+        <div class="label">Specialisation</div>
+        <div class="value">Data Science</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🚀</div>
+      <div class="stat-info">
+        <div class="label">Live Projects</div>
+        <div class="value">5 Deployed Apps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-label">Who I am</div>
+    <h2>About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a Computer Science &amp; Data Science student passionate about turning data into real-world solutions. I build full-stack web apps and deploy machine-learning models that solve meaningful problems.</p>
+      <p>From detecting blood disorders with deep learning to building e-commerce frontends, I love shipping products that people can actually use.</p>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="degree">B.E. — Computer Science (Data Science)</div>
+          <div class="school">Sreyas Institute of Engineering &amp; Technology</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">Intermediate (MPC)</div>
+          <div class="school">Narayana Junior College</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">School</div>
+          <div class="school">SNTS</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label" style="text-align:left; margin-bottom:1.2rem;">Tech Stack &amp; Skills</div>
+      <div class="skills-cloud">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">HTML / CSS / JS</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">Render / Deploy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-label">What I've built</div>
+    <h2>Live Projects</h2>
+    <p class="section-subtitle">Click any project to see it live ↗</p>
+  </div>
+  <div class="projects-grid">
+
+    <a href="https://meghnaraman9.github.io/mini-amazon/" target="_blank" rel="noopener" class="project-card reveal">
+      <div class="project-thumb thumb-1">🛒</div>
+      <div class="project-body">
+        <div class="project-tag">Frontend · E-Commerce</div>
+        <div class="project-title">Mini Amazon</div>
+        <p class="project-desc">A feature-rich Amazon-inspired shopping interface built with HTML, CSS &amp; JavaScript. Browse products, manage a cart, and experience a polished e-commerce UI.</p>
+        <div class="project-footer">
+          <span class="project-link">meghnaraman9.github.io</span>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://anemia-detection-1-ke56.onrender.com/" target="_blank" rel="noopener" class="project-card reveal">
+      <div class="project-thumb thumb-2">🩸</div>
+      <div class="project-body">
+        <div class="project-tag">Machine Learning · Healthcare</div>
+        <div class="project-title">Anemia Detection</div>
+        <p class="project-desc">An ML-powered web app that detects anemia from clinical parameters. Deployed on Render with a clean Flask backend and an intuitive prediction interface.</p>
+        <div class="project-footer">
+          <span class="project-link">anemia-detection.onrender.com</span>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://leukemia-detection-llro.onrender.com" target="_blank" rel="noopener" class="project-card reveal">
+      <div class="project-thumb thumb-3">🔬</div>
+      <div class="project-body">
+        <div class="project-tag">Deep Learning · Healthcare</div>
+        <div class="project-title">Leukemia Detection</div>
+        <p class="project-desc">A deep learning model for detecting leukemia from blood cell images. Leverages CNNs for image classification deployed as a live web application.</p>
+        <div class="project-footer">
+          <span class="project-link">leukemia-detection.onrender.com</span>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://captcha-recognition2.onrender.com" target="_blank" rel="noopener" class="project-card reveal">
+      <div class="project-thumb thumb-4">🔐</div>
+      <div class="project-body">
+        <div class="project-tag">Computer Vision · Security</div>
+        <div class="project-title">CAPTCHA Recognition</div>
+        <p class="project-desc">An OCR-based CAPTCHA recognition system using computer vision techniques. Automatically reads and solves CAPTCHA images through a deployed API.</p>
+        <div class="project-footer">
+          <span class="project-link">captcha-recognition2.onrender.com</span>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://landing-q59m.onrender.com/" target="_blank" rel="noopener" class="project-card reveal">
+      <div class="project-thumb thumb-5">🎯</div>
+      <div class="project-body">
+        <div class="project-tag">Frontend · Landing Page</div>
+        <div class="project-title">Landing Page</div>
+        <p class="project-desc">A responsive, conversion-focused landing page showcasing modern frontend design principles — smooth animations, clean layout, and a compelling call-to-action flow.</p>
+        <div class="project-footer">
+          <span class="project-link">landing-q59m.onrender.com</span>
+          <span class="arrow-icon">↗</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label">Let's connect</div>
+    <h2>Get In Touch</h2>
+    <p style="margin-top:1rem;">
+      I'm open to internships, collaborations, and exciting projects. Whether you have an idea or just want to say hi — my inbox is always open.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:meghanaraman9@gmail.com" class="contact-pill">
+        <span class="pill-icon">✉️</span> meghanaraman9@gmail.com
+      </a>
+      <a href="tel:+919959501278" class="contact-pill">
+        <span class="pill-icon">📞</span> +91 99595 01278
+      </a>
+      <a href="https://github.com/Meghnaraman9" target="_blank" rel="noopener" class="contact-pill">
+        <span class="pill-icon">🐙</span> GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/meghana-dakoju-a98b97373" target="_blank" rel="noopener" class="contact-pill">
+        <span class="pill-icon">💼</span> LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Meghana D · Built with ❤️ · Hyderabad, India</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
